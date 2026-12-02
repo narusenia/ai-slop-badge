@@ -12,10 +12,6 @@
       --surface-border: rgba(192, 132, 252, 0.24);
       --text: #f5f3ff;
       --muted: #b8aed6;
-      --accent-1: #818cf8;
-      --accent-2: #c084fc;
-      --accent-3: #f472b6;
-      --accent-4: #22d3ee;
       --preview-bg: #0d1117;
       --preview-border: rgba(255, 255, 255, 0.08);
     }
@@ -31,7 +27,6 @@
       line-height: 1.6;
     }
 
-    /* Peak AI-slop ambient mesh background */
     .aurora-bg {
       position: fixed;
       inset: 0;
@@ -165,6 +160,10 @@
       transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
     }
 
+    .card.hidden {
+      display: none;
+    }
+
     .card:hover {
       border-color: rgba(244, 114, 182, 0.55);
       transform: translateY(-2px);
@@ -174,7 +173,7 @@
     .card-head {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
       gap: 12px;
     }
 
@@ -184,13 +183,35 @@
       color: #fff;
     }
 
+    .badges-meta {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
     .card-meta {
-      font-size: 12px;
+      font-size: 11.5px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       color: #c4b5fd;
       background: rgba(139, 92, 246, 0.18);
       padding: 2px 8px;
       border-radius: 999px;
+    }
+
+    .card-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      color: #a5f3fc;
+      background: rgba(6, 182, 212, 0.18);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+    }
+
+    .card-tag.full {
+      color: #fbcfe8;
+      background: rgba(236, 72, 153, 0.18);
+      border-color: rgba(244, 114, 182, 0.32);
     }
 
     .card-desc {
@@ -316,13 +337,18 @@
 
   <main class="container">
     <header>
-      <div class="kicker">✦ 100% Artisanal Tokens • Zero External Dependencies</div>
+      <div class="kicker">✦ Artisanal Tokens • Zero External Dependencies</div>
       <h1>AI Slop Badges</h1>
       <p class="subtitle">
         Unapologetically glossy, animated SVG badges for GitHub READMEs.
-        Drop one into your repository and embrace peak AI-generated energy.
+        Available in both Clean (no percentage) and 100% editions.
       </p>
       <div class="toolbar">
+        <div class="toggle-group" role="group" aria-label="Filter badge edition">
+          <button class="toggle-btn active" data-filter="all">All (10)</button>
+          <button class="toggle-btn" data-filter="clean">Clean (No 100%)</button>
+          <button class="toggle-btn" data-filter="full">100% Edition</button>
+        </div>
         <div class="toggle-group" role="group" aria-label="Preview background theme">
           <button class="toggle-btn active" data-theme="dark">GitHub Dark</button>
           <button class="toggle-btn" data-theme="light">GitHub Light</button>
@@ -346,44 +372,94 @@
     const BASE = "https://narusenia.github.io/ai-slop-badge";
     const BADGES = [
       {
-        id: "aurora",
-        name: "Aurora Glass",
+        id: "classic",
+        name: "Classic AI Slop",
+        edition: "clean",
+        size: "212 × 44",
+        alt: "AI Slop",
+        file: "badges/ai-slop.svg",
+        desc: "Pure, iconic AI SLOP pill framed by glowing 4-point sparkles, animated aurora border, and glass sheen."
+      },
+      {
+        id: "aurora-clean",
+        name: "Aurora Glass (Clean)",
+        edition: "clean",
         size: "332 × 44",
         alt: "Certified AI Slop",
-        file: "badges/ai-slop-aurora.svg",
-        desc: "Dark obsidian glassmorphism pill with an animated aurora border, mesh glow blobs, and a pulsing cyan live dot."
+        file: "badges/ai-slop-aurora-clean.svg",
+        desc: "Obsidian glassmorphism pill featuring CERTIFIED AI SLOP and a pulsing PURE VIBES live dot."
       },
       {
         id: "prism",
         name: "Prism Split",
+        edition: "clean",
         size: "308 × 38",
         alt: "Made With Pure AI Slop",
         file: "badges/ai-slop-prism.svg",
-        desc: "Classic two-tone shield silhouette cranked to full AI-slop prism saturation with a diagonal laser slash."
+        desc: "Two-tone shield silhouette cranked to full AI-slop prism saturation with a diagonal laser slash."
+      },
+      {
+        id: "deluxe-clean",
+        name: "Deluxe Seal (Clean)",
+        edition: "clean",
+        size: "356 × 52",
+        alt: "Certified AI Slop Pro Max",
+        file: "badges/ai-slop-deluxe-clean.svg",
+        desc: "Enterprise award seal with rotating orbital medallion, gold-to-violet rim, and PRO MAX stamp."
+      },
+      {
+        id: "holo-clean",
+        name: "Holo Liquid (Clean)",
+        edition: "clean",
+        size: "268 × 40",
+        alt: "AI Slop",
+        file: "badges/ai-slop-holo-clean.svg",
+        desc: "Full luminous holographic liquid-gradient pill with specular highlights and frosted ✦ VIBECODED chip."
+      },
+      {
+        id: "mini-clean",
+        name: "Mini Pill (Clean)",
+        edition: "clean",
+        size: "136 × 28",
+        alt: "AI Slop",
+        file: "badges/ai-slop-mini-clean.svg",
+        desc: "Compact 28px aurora badge designed to align cleanly in a single row next to standard shields.io badges."
+      },
+      {
+        id: "aurora",
+        name: "Aurora Glass (100%)",
+        edition: "full",
+        size: "332 × 44",
+        alt: "Certified AI Slop",
+        file: "badges/ai-slop-aurora.svg",
+        desc: "Obsidian glassmorphism pill with animated aurora border, mesh glow blobs, and pulsing 100% VIBES dot."
       },
       {
         id: "deluxe",
-        name: "Deluxe Seal",
+        name: "Deluxe Seal (100%)",
+        edition: "full",
         size: "356 × 52",
         alt: "Certified AI Slop Pro Max",
         file: "badges/ai-slop-deluxe.svg",
-        desc: "Pretentious enterprise award seal with a rotating orbital medallion, gold-to-violet rim, and a PRO MAX stamp."
+        desc: "100% Artisanal Tokens edition of the rotating medallion luxury certificate badge."
       },
       {
         id: "holo",
-        name: "Holo Liquid",
+        name: "Holo Liquid (100%)",
+        edition: "full",
         size: "308 × 40",
         alt: "100% AI Slop",
         file: "badges/ai-slop-holo.svg",
-        desc: "Full luminous holographic liquid-gradient pill with specular highlights and a frosted ✦ VIBECODED chip."
+        desc: "Full luminous holographic pill declaring 100% AI SLOP alongside a frosted ✦ VIBECODED chip."
       },
       {
         id: "mini",
-        name: "Mini Pill",
+        name: "Mini Pill (100%)",
+        edition: "full",
         size: "184 × 28",
         alt: "AI Slop",
         file: "badges/ai-slop-mini.svg",
-        desc: "Compact 28px badge designed to align cleanly in a single row next to standard shields.io badges."
+        desc: "Compact 28px badge with an iridescent 100% ✦ chip for standard README badge rows."
       }
     ];
 
@@ -411,13 +487,18 @@
       const url = `${BASE}/${b.file}`;
       const md = `[![${b.alt}](${url})](${BASE}/)`;
       const html = `<a href="${BASE}/"><img src="${url}" alt="${b.alt}" /></a>`;
+      const tagLabel = b.edition === "clean" ? "Clean" : "100%";
 
       const card = document.createElement("article");
       card.className = "card";
+      card.dataset.edition = b.edition;
       card.innerHTML = `
         <div class="card-head">
           <h2 class="card-title">${b.name}</h2>
-          <span class="card-meta">${b.size}</span>
+          <div class="badges-meta">
+            <span class="card-tag ${b.edition}">${tagLabel}</span>
+            <span class="card-meta">${b.size}</span>
+          </div>
         </div>
         <p class="card-desc">${b.desc}</p>
         <div class="preview-stage">
@@ -438,11 +519,22 @@
       grid.appendChild(card);
     });
 
-    document.querySelectorAll(".toggle-btn").forEach((btn) => {
+    document.querySelectorAll("[data-theme]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".toggle-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll("[data-theme]").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         document.body.dataset.preview = btn.dataset.theme;
+      });
+    });
+
+    document.querySelectorAll("[data-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-filter]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const f = btn.dataset.filter;
+        document.querySelectorAll(".card").forEach((card) => {
+          card.classList.toggle("hidden", f !== "all" && card.dataset.edition !== f);
+        });
       });
     });
   </script>
