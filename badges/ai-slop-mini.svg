@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="184" height="28" viewBox="0 0 184 28" fill="none" role="img" aria-label="AI Slop - 100%">
+  <title>AI Slop — 100%</title>
+  <defs>
+    <linearGradient id="mini-border" x1="0" y1="0" x2="184" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#818CF8">
+        <animate attributeName="stop-color" values="#818CF8;#EC4899;#22D3EE;#818CF8" dur="5s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="50%" stop-color="#E879F9">
+        <animate attributeName="stop-color" values="#E879F9;#22D3EE;#818CF8;#E879F9" dur="5s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" stop-color="#38BDF8">
+        <animate attributeName="stop-color" values="#38BDF8;#818CF8;#EC4899;#38BDF8" dur="5s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+    <linearGradient id="mini-bg" x1="0" y1="0" x2="184" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0E0924"/>
+      <stop offset="55%" stop-color="#1A103D"/>
+      <stop offset="100%" stop-color="#0D1731"/>
+    </linearGradient>
+    <linearGradient id="mini-chip" x1="124" y1="4" x2="180" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="55%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+    <linearGradient id="mini-sparkle" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="50%" stop-color="#F472B6"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="mini-sheen" x1="0" y1="1" x2="0" y2="14" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="mini-sweep" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="mini-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="1.4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="mini-clip">
+      <rect x="1" y="1" width="182" height="26" rx="13"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#mini-clip)">
+    <rect x="1" y="1" width="182" height="26" fill="url(#mini-bg)"/>
+    <rect x="1" y="1" width="182" height="13" fill="url(#mini-sheen)"/>
+    <rect x="-50" y="-4" width="38" height="36" transform="skewX(-22)" fill="url(#mini-sweep)">
+      <animate attributeName="x" values="-60;240;240" keyTimes="0;0.36;1" dur="3.8s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <rect x="1" y="1" width="182" height="26" rx="13" stroke="url(#mini-border)" stroke-width="1.3"/>
+
+  <!-- Sparkle -->
+  <g filter="url(#mini-glow)">
+    <path d="M17 7.5 C17.4 11.4 18.6 12.6 22.5 13 C18.6 13.4 17.4 14.6 17 18.5 C16.6 14.6 15.4 13.4 11.5 13 C15.4 12.6 16.6 11.4 17 7.5 Z" fill="url(#mini-sparkle)">
+      <animate attributeName="opacity" values="1;0.7;1" dur="2.2s" repeatCount="indefinite"/>
+    </path>
+    <path d="M23.5 16.5 C23.7 18 24.2 18.5 25.7 18.7 C24.2 18.9 23.7 19.4 23.5 20.9 C23.3 19.4 22.8 18.9 21.3 18.7 C22.8 18.5 23.3 18 23.5 16.5 Z" fill="#FDE68A">
+      <animate attributeName="opacity" values="0.9;0.3;0.9" dur="1.8s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- Text -->
+  <text x="72" y="18" text-anchor="middle" fill="#F5F3FF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="800" letter-spacing="1">AI SLOP</text>
+
+  <!-- Right glowing chip -->
+  <rect x="116" y="4.5" width="61" height="19" rx="9.5" fill="url(#mini-chip)"/>
+  <text x="146.5" y="17.5" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="900" letter-spacing="0.8">100% ✦</text>
+</svg>

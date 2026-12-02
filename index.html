@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>✨ AI Slop Badge — Certified Next-Gen README Badges</title>
+  <meta name="description" content="Over-engineered, ultra-glossy, unapologetically AI-slop SVG badges for GitHub READMEs." />
+  <style>
+    :root {
+      --bg: #070411;
+      --surface: rgba(20, 13, 46, 0.72);
+      --surface-border: rgba(192, 132, 252, 0.24);
+      --text: #f5f3ff;
+      --muted: #b8aed6;
+      --accent-1: #818cf8;
+      --accent-2: #c084fc;
+      --accent-3: #f472b6;
+      --accent-4: #22d3ee;
+      --preview-bg: #0d1117;
+      --preview-border: rgba(255, 255, 255, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Peak AI-slop ambient mesh background */
+    .aurora-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(600px circle at 15% 12%, rgba(139, 92, 246, 0.28), transparent 60%),
+        radial-gradient(560px circle at 85% 18%, rgba(236, 72, 153, 0.22), transparent 60%),
+        radial-gradient(620px circle at 50% 90%, rgba(34, 211, 238, 0.16), transparent 65%);
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 56px 20px 88px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #e9d5ff;
+      background: rgba(168, 85, 247, 0.15);
+      border: 1px solid rgba(192, 132, 252, 0.35);
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      background: linear-gradient(110deg, #ffffff 10%, #e9d5ff 40%, #f472b6 72%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 14px;
+    }
+
+    .subtitle {
+      max-width: 620px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.04rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .toggle-group {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .toggle-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .toggle-btn.active {
+      color: #fff;
+      background: linear-gradient(135deg, #6366f1, #a855f7, #ec4899);
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.45);
+    }
+
+    .gh-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .gh-link:hover {
+      border-color: rgba(192, 132, 252, 0.7);
+      transform: translateY(-1px);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(410px, 1fr));
+      gap: 20px;
+    }
+
+    @media (max-width: 480px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 20px;
+      padding: 22px;
+      backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      border-color: rgba(244, 114, 182, 0.55);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 40px rgba(88, 28, 135, 0.26);
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .card-meta {
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: #c4b5fd;
+      background: rgba(139, 92, 246, 0.18);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .preview-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 92px;
+      padding: 18px;
+      border-radius: 14px;
+      background: var(--preview-bg);
+      border: 1px solid var(--preview-border);
+      transition: background 0.22s ease, border-color 0.22s ease;
+    }
+
+    body[data-preview="light"] .preview-stage {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.14);
+    }
+
+    .preview-stage img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(192, 132, 252, 0.32);
+      background: rgba(99, 102, 241, 0.14);
+      color: #f5f3ff;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.18s, border-color 0.18s, transform 0.12s;
+      flex: 1;
+      min-width: 110px;
+    }
+
+    .btn:hover {
+      background: rgba(168, 85, 247, 0.28);
+      border-color: rgba(244, 114, 182, 0.7);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.85), rgba(168, 85, 247, 0.85), rgba(236, 72, 153, 0.85));
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .btn.primary:hover {
+      filter: brightness(1.1);
+    }
+
+    .snippet {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      color: #d8b4fe;
+      background: rgba(7, 4, 17, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 10px 12px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 56px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer a {
+      color: #c4b5fd;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: linear-gradient(135deg, #4f46e5, #a855f7, #ec4899);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body data-preview="dark">
+  <div class="aurora-bg" aria-hidden="true"></div>
+
+  <main class="container">
+    <header>
+      <div class="kicker">✦ 100% Artisanal Tokens • Zero External Dependencies</div>
+      <h1>AI Slop Badges</h1>
+      <p class="subtitle">
+        Unapologetically glossy, animated SVG badges for GitHub READMEs.
+        Drop one into your repository and embrace peak AI-generated energy.
+      </p>
+      <div class="toolbar">
+        <div class="toggle-group" role="group" aria-label="Preview background theme">
+          <button class="toggle-btn active" data-theme="dark">GitHub Dark</button>
+          <button class="toggle-btn" data-theme="light">GitHub Light</button>
+        </div>
+        <a class="gh-link" href="https://github.com/narusenia/ai-slop-badge" target="_blank" rel="noopener">
+          View on GitHub ↗
+        </a>
+      </div>
+    </header>
+
+    <section class="grid" id="badge-grid"></section>
+
+    <footer>
+      Hosted on GitHub Pages · <a href="https://github.com/narusenia/ai-slop-badge">narusenia/ai-slop-badge</a> · Public Domain
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Copied!</div>
+
+  <script>
+    const BASE = "https://narusenia.github.io/ai-slop-badge";
+    const BADGES = [
+      {
+        id: "aurora",
+        name: "Aurora Glass",
+        size: "332 × 44",
+        alt: "Certified AI Slop",
+        file: "badges/ai-slop-aurora.svg",
+        desc: "Dark obsidian glassmorphism pill with an animated aurora border, mesh glow blobs, and a pulsing cyan live dot."
+      },
+      {
+        id: "prism",
+        name: "Prism Split",
+        size: "308 × 38",
+        alt: "Made With Pure AI Slop",
+        file: "badges/ai-slop-prism.svg",
+        desc: "Classic two-tone shield silhouette cranked to full AI-slop prism saturation with a diagonal laser slash."
+      },
+      {
+        id: "deluxe",
+        name: "Deluxe Seal",
+        size: "356 × 52",
+        alt: "Certified AI Slop Pro Max",
+        file: "badges/ai-slop-deluxe.svg",
+        desc: "Pretentious enterprise award seal with a rotating orbital medallion, gold-to-violet rim, and a PRO MAX stamp."
+      },
+      {
+        id: "holo",
+        name: "Holo Liquid",
+        size: "308 × 40",
+        alt: "100% AI Slop",
+        file: "badges/ai-slop-holo.svg",
+        desc: "Full luminous holographic liquid-gradient pill with specular highlights and a frosted ✦ VIBECODED chip."
+      },
+      {
+        id: "mini",
+        name: "Mini Pill",
+        size: "184 × 28",
+        alt: "AI Slop",
+        file: "badges/ai-slop-mini.svg",
+        desc: "Compact 28px badge designed to align cleanly in a single row next to standard shields.io badges."
+      }
+    ];
+
+    const grid = document.getElementById("badge-grid");
+    const toast = document.getElementById("toast");
+    let toastTimer;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    async function copyText(text, label) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(`Copied ${label} ✨`);
+      } catch {
+        showToast("Clipboard unavailable — copy from the code box");
+      }
+    }
+
+    BADGES.forEach((b) => {
+      const url = `${BASE}/${b.file}`;
+      const md = `[![${b.alt}](${url})](${BASE}/)`;
+      const html = `<a href="${BASE}/"><img src="${url}" alt="${b.alt}" /></a>`;
+
+      const card = document.createElement("article");
+      card.className = "card";
+      card.innerHTML = `
+        <div class="card-head">
+          <h2 class="card-title">${b.name}</h2>
+          <span class="card-meta">${b.size}</span>
+        </div>
+        <p class="card-desc">${b.desc}</p>
+        <div class="preview-stage">
+          <img src="${b.file}" alt="${b.alt}" />
+        </div>
+        <div class="snippet" title="Markdown snippet"></div>
+        <div class="actions">
+          <button class="btn primary" data-copy="md">Copy Markdown</button>
+          <button class="btn" data-copy="html">Copy HTML</button>
+          <button class="btn" data-copy="url">Copy SVG URL</button>
+        </div>
+      `;
+
+      card.querySelector(".snippet").textContent = md;
+      card.querySelector('[data-copy="md"]').addEventListener("click", () => copyText(md, `${b.name} Markdown`));
+      card.querySelector('[data-copy="html"]').addEventListener("click", () => copyText(html, `${b.name} HTML`));
+      card.querySelector('[data-copy="url"]').addEventListener("click", () => copyText(url, `${b.name} URL`));
+      grid.appendChild(card);
+    });
+
+    document.querySelectorAll(".toggle-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".toggle-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.body.dataset.preview = btn.dataset.theme;
+      });
+    });
+  </script>
+</body>
+</html>
